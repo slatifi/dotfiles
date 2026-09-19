@@ -1,4 +1,9 @@
-{ pkgs, lib, config, ... }: 
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 {
   options = {
     darwin.user = lib.mkOption {
@@ -70,12 +75,14 @@
       "imagemagick"
       "iperf"
       "just"
+      "kubernetes-cli"
       "latexdiff"
       "libiconv"
       "lld"
       "llvm"
       "luarocks"
       "mariadb"
+      "minikube"
       "neovim"
       "nvm"
       "pipx"
@@ -91,7 +98,7 @@
       "rustup"
       "scala"
       {
-        name="sketchybar";
+        name = "sketchybar";
         start_service = true;
         restart_service = "changed";
       }
@@ -100,11 +107,17 @@
       "zstd"
     ];
 
-    homebrew.taps = map (tapName: { name = tapName; trusted = true; }) [
-      "homebrew/cask"
-      "FelixKratz/formulae"
-      "nikitabobko/tap"
-   ];
+    homebrew.taps =
+      map
+        (tapName: {
+          name = tapName;
+          trusted = true;
+        })
+        [
+          "homebrew/cask"
+          "FelixKratz/formulae"
+          "nikitabobko/tap"
+        ];
 
     homebrew.casks = [
       "aerospace"
@@ -115,6 +128,7 @@
       "datagrip"
       "displaylink"
       "font-sketchybar-app-font"
+      "kitty"
       "raycast"
       "skim"
       "tunnelblick"

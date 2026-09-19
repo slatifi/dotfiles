@@ -1,10 +1,17 @@
-{ pkgs, config, user, homeStructure, ... }: 
-let 
+{
+  pkgs,
+  config,
+  user,
+  homeStructure,
+  ...
+}:
+let
   homeDir = "${homeStructure}/${user}";
-in {
+in
+{
   # Home Manager configuration
   home.stateVersion = "24.11";
-  
+
   home.username = user;
   home.homeDirectory = homeDir;
 
@@ -51,7 +58,6 @@ in {
     };
   };
 
-
   # ZSH configuration
   programs.zsh = {
     enable = true;
@@ -79,10 +85,10 @@ in {
     vim = "nvim";
     create-notebook = "python3 ~/scripts/create-notebook.py";
     fcd = ''cd "$(fd --type d --hidden --exclude .git --exclude node_module --exclude .cache --exclude .npm --exclude .mozilla --exclude .meteor --exclude .nv | fzf)"'';
-    venva = "source venv/bin/activate";
+    venva = "source venv/bin/activate > /dev/null 2>&1 || source .venv/bin/activate > /dev/null 2>&1 || echo 'No virtual environment found'";
     lg = "lazygit";
-    drb= "sudo darwin-rebuild switch --flake ~/git/dotfiles/nix#";
-    srb= "sudo nixos-rebuild switch --flake ~/git/dotfiles/nix#";
+    drb = "sudo darwin-rebuild switch --flake ~/git/dotfiles/nix#";
+    srb = "sudo nixos-rebuild switch --flake ~/git/dotfiles/nix#";
     ls = "ls --color=auto";
     ll = "ls -alh";
     p = "python3";
@@ -102,7 +108,7 @@ in {
     signing = {
       key = "2203751A68F82567";
       signByDefault = true;
-    }; 
+    };
   };
 
   # Kitty configuration
@@ -128,7 +134,7 @@ in {
   # SSH configuration
   programs.ssh = {
     enable = true;
-    includes = ["${homeDir}/.ssh/extra_config"];
+    includes = [ "${homeDir}/.ssh/extra_config" ];
     enableDefaultConfig = false;
     settings."*" = {
       addKeysToAgent = "yes";
