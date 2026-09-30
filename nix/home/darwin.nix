@@ -1,4 +1,4 @@
-{ pkgs, config, ... }: 
+{ pkgs, config, ... }:
 {
   programs.zsh.initContent = ''
     # secrets
@@ -17,7 +17,7 @@
       source "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
 
     export gpg_tty=$(tty)
-    '';
+  '';
 
   home.sessionVariables = {
     AWS_DEFAULT_REGION = "eu-west-2";
@@ -44,6 +44,7 @@
       "/opt/homebrew/opt/libiconv/lib"
       "$LIBRARY_PATH"
     ];
+    EDITOR = "nvim";
   };
 
   programs.ssh.extraConfig = ''
