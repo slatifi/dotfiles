@@ -113,6 +113,12 @@ function icon_map() {
   "Grammarly Editor")
     icon_result=":grammarly:"
     ;;
+  "Home")
+    icon_result=":home:"
+    ;;
+  "Home Assistant")
+    icon_result=":home_assistant:"
+    ;;
   "IntelliJ IDEA")
     icon_result=":idea:"
     ;;
