@@ -10,9 +10,9 @@ if [ "$SENDER" == "mouse.entered" ]; then
   fi
   sketchybar --set "$NAME" \
     background.drawing=on \
-    label.color="$BACKGROUND" \
-    icon.color="$BACKGROUND" \
-    background.color="$ACCENT_COLOR"
+    label.color="$FOCUS_FG" \
+    icon.color="$FOCUS_FG" \
+    background.color="$HOVER_BG"
   exit 0
 fi
 
@@ -58,9 +58,9 @@ if [ -z "$icons" ]; then
       display="$monitor" \
       drawing=on \
       label="$icons" \
-      label.color="$BACKGROUND" \
-      icon.color="$BACKGROUND" \
-      background.color="$ACCENT_COLOR"
+      label.color="$FOCUS_FG" \
+      icon.color="$FOCUS_FG" \
+      background.color="$FOCUS_BG"
   else
     sketchybar --set "$NAME" drawing=off
   fi
@@ -75,9 +75,9 @@ else
       display="$monitor" \
       drawing=on \
       label="$icons" \
-      label.color="$BACKGROUND" \
-      icon.color="$BACKGROUND" \
-      background.color="$ACCENT_COLOR"
+      label.color="$FOCUS_FG" \
+      icon.color="$FOCUS_FG" \
+      background.color="$FOCUS_BG"
   else
     sketchybar --set "$NAME" \
       display="$monitor" \

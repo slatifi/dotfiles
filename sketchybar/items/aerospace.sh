@@ -18,9 +18,9 @@ for sid in $(aerospace list-workspaces --all); do
     icon.padding_right=4 \
     background.drawing=on \
     label.font="sketchybar-app-font:Regular:16.0" \
-    background.color="$ACCENT_COLOR" \
-    icon.color="$BACKGROUND" \
-    label.color="$BACKGROUND" \
+    background.color="$FOCUS_BG" \
+    icon.color="$FOCUS_FG" \
+    label.color="$FOCUS_FG" \
     background.corner_radius=5 \
     background.height=25 \
     label.drawing=on \
